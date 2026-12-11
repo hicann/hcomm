@@ -223,6 +223,8 @@ bool HostBuffer::GetSelfOwned() const { return selfOwned; }
 
 void SocketManager::ServerInitAll(hccl::NewRankInfo& rankInfo) { (void)rankInfo; }
 
+void SocketManager::ServerDeInitByDevPhyId(u32 devPhyId) { (void)devPhyId; }
+
 void HostSocketHandleManager::Destroy(DevId devicePhyId, const IpAddress& hostIp)
 {
     (void)devicePhyId;
