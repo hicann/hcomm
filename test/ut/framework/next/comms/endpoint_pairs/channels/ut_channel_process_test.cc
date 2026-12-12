@@ -60,6 +60,8 @@ public:
         registry.ChannelD2HMap().clear();
         registry.ChannelH2DMap().clear();
         registry.ChannelDestroyHandleMap().clear();
+        // 用例可能置位 teardown 失败标记，防跨用例残留（mock 仍生效时清 device 0 槽）
+        hcomm::ResetTeardownKernelFailed();
         TestHcommCAdptBase::TearDown();
     }
 };
@@ -632,7 +634,7 @@ TEST_F(TestEndpointDestroyWithTable, Ut_When_DestroyEndpointWithLeftoverChannel_
 }
 
 // 尽力销毁语义：channel kernel 销毁失败仅 WARNING，不阻塞 host 侧摘除与删表（检视意见 199405736）
-TEST_F(TestEndpointDestroyWithTable, Ut_When_LeftoverChannelKernelDestroyFails_Expect_TableStillReleased)
+TEST_F(TestEndpointDestroyWithTable, Ut_When_LeftoverChannelKernelDestroyFails_Expect_TableDestroySkipped)
 {
     EndpointHandle epHandle = nullptr;
     ASSERT_EQ(CreateUbRtpEndpoint(epHandle), HCCL_SUCCESS);
@@ -643,11 +645,11 @@ TEST_F(TestEndpointDestroyWithTable, Ut_When_LeftoverChannelKernelDestroyFails_E
     kernelResult_ = HCCL_E_RUNTIME;
 
     EXPECT_EQ(HcommEndpointDestroy(epHandle), HCCL_SUCCESS);
-    // host 侧对象无条件摘除（RemoveSingleChannel 语义），表仍无条件释放
-    EXPECT_TRUE(leftoverChannel_.expired());
+    // host 侧账本摘除（RemoveSingleChannel 语义），channel 对象照常释放
     EXPECT_TRUE(hcomm::ChannelProcess::GetAliveChannels(epHandle).empty());
-    EXPECT_EQ(tableDestroyCalls_, 1U);
-    EXPECT_EQ(destroyedTablePtr_, UT_FAKE_TABLE_ADDR);
+    EXPECT_TRUE(leftoverChannel_.expired());
+    // channel 失败已置位设备标记：同设备 table destroy kernel 跳过
+    EXPECT_EQ(tableDestroyCalls_, 0U);
 }
 
 // 退出期销毁：进程退出标志置位后销毁有表 endpoint——ReleaseDevEpMemTable 退出期守卫命中，

@@ -124,6 +124,8 @@ public:
     }
     void TearDown() override
     {
+        // 防 teardown 失败标记跨用例残留（mock 仍生效时清 device 0 槽）
+        hcomm::ResetTeardownKernelFailed();
         BaseInit::TearDown();
         GlobalMockObject::verify();
     }
