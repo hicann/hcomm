@@ -147,6 +147,7 @@ private:
     HcclResult ExecuteThreadNotifyRecordToNpu(const DpuThreadNotifyRecordToNpuInfo& info) const;
     HcclResult ExecuteChannelNotifyWait(const DpuChannelNotifyWaitInfo& info) const;
     HcclResult ExecuteChannelNotifyRecord(const DpuChannelNotifyRecordInfo& info) const;
+    HcclResult ExecuteChannelWriteNbi(const DpuChannelWriteInfo& info) const;
     HcclResult ExecuteChannelWriteWithNotifyNbi(const DpuChannelWriteWithNotifyInfo& info) const;
     HcclResult ExecuteChannelWriteReduceWithNotify(const DpuChannelWriteReduceWithNotifyInfo& info) const;
     HcclResult ExecuteChannelDrain(const DpuChannelDrainOrFenceInfo& info) const;
