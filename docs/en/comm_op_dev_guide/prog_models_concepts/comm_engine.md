@@ -8,10 +8,10 @@ HCCL can use different communication engines to implement communication operator
 
 | Communication Engine | Advantage | Constraint | Applicable Scenario | Supported Product Model |
 | --- | --- | --- | --- | --- |
-| AI CPU+TS | Does not occupy compute cores, offers high communication efficiency, and is suitable for large-data, high-bandwidth scenarios. | Has high static communication overhead and is not suitable for small-data communication scenarios. | High-bandwidth communication scenarios | Ascend 950PR&950DT products<br>Atlas A3 products |
+| AI CPU+TS | Does not occupy compute cores, offers high communication efficiency, and is suitable for large-data, high-bandwidth scenarios. | Has high static communication overhead and is not suitable for small-data communication scenarios. | High-bandwidth communication scenarios | <!-- npu="960" id1 -->Ascend 960DT products<!-- end id1 --><br>Ascend 950PR&950DT products<br>Atlas A3 products |
 | Host CPU+TS | Does not occupy compute cores. | Has high dispatch overhead that increases linearly with the number of tasks. | N/A | Atlas A2 products |
 | AIV | Low latency. | Communication occupies Vector compute cores, and multiple Vector compute cores are required to fully utilize the communication bandwidth. Communication operators compete with compute operators for compute core resources, which may cause mutual interference. | Low-latency communication scenarios | Ascend 950PR&950DT products<br>Atlas A3 products (only intra-supernode communication scenarios supported)<br>Atlas A2 products (only single-node communication scenarios supported) |
-| CCU | Reduces memory access bandwidth and compute core usage.<br>High bandwidth and low latency. | Limited by on-chip resources, the number of supported communicators is limited. | High-bandwidth, low-latency communication scenarios | Ascend 950PR&950DT products |
+| CCU | Reduces memory access bandwidth and compute core usage.<br>High bandwidth and low latency. | Limited by on-chip resources, the number of supported communicators is limited. | High-bandwidth, low-latency communication scenarios | <!-- npu="960" id2 -->Ascend 960DT products<!-- end id2 --><br>Ascend 950PR&950DT products |
 
 The following describes the task execution process of each communication engine.
 

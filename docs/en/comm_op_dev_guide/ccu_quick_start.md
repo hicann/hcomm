@@ -12,8 +12,11 @@ This section uses the AllGather collective communication operator as an example.
 
 ## Supported Products
 
-This sample supports the following Ascend products. The networking requires Mesh interconnection that supports the UB protocol, with N devices (N>=2):
+This sample supports the following Ascend products. The networking requires support for the UB protocol, with N devices (N>=2):
 
+<!-- npu="960" id1 -->
+- Ascend 960DT products
+<!-- end id1 -->
 - Ascend 950PR&950DT products
 
 ## Sample Introduction

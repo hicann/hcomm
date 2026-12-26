@@ -15,6 +15,9 @@ This section uses the point-to-point communication operators Send and Receive as
 
 This sample supports the following products, with single-server *N*-device networking (*N* is an even number greater than or equal to 2):
 
+<!-- npu="960" id1 -->
+- Ascend 960DT products
+<!-- end id1 -->
 - Ascend 950PR&950DT products
 - Atlas A3 products
 
